@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8/3 - Gửi Người Phụ Nữ Tôi Yêu</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary-pink: #ffafcc;
+            --soft-pink: #ffc8dd;
+            --deep-pink: #fb6f92;
+            --white-pink: #fff0f3;
+            --text-dark: #6d597a;
+            --heart-red: #ff4d6d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--white-pink);
+            background-image: 
+                radial-gradient(var(--soft-pink) 1px, transparent 1px),
+                linear-gradient(to bottom, #fff0f3 0%, #ffc8dd 100%);
+            background-size: 30px 30px, 100% 100%;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px;
+        }
+
+        /* --- PHONG THƯ --- */
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: var(--primary-pink);
+            box-shadow: 0 20px 50px rgba(251, 111, 146, 0.3);
+            cursor: pointer;
+            transition: transform 0.8s ease, opacity 0.5s ease;
+            z-index: 50;
+            border-radius: 0 0 10px 10px;
+        }
+
+        /* Nắp phong thư */
+        .envelope-wrapper:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 4;
+            border-top: 110px solid var(--deep-pink);
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            transform-origin: top;
+            transition: transform 0.6s ease 0.2s;
+        }
+
+        .envelope-wrapper.open:before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        /* Thân phong thư */
+        .envelope-wrapper:after {
+            content: "";
+            position: absolute;
+            z-index: 3;
+            width: 0;
+            height: 0;
+            border-top: 110px solid transparent;
+            border-left: 160px solid var(--primary-pink);
+            border-right: 160px solid var(--primary-pink);
+            border-bottom: 110px solid var(--soft-pink);
+            border-radius: 0 0 10px 10px;
+        }
+
+        /* Con dấu trái tim */
+        .heart-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            background: var(--heart-red);
+            transform: translate(-50%, -20%) rotate(45deg);
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            transition: 0.5s;
+        }
+
+        .heart-seal:before, .heart-seal:after {
+            content: "";
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--heart-red);
+            border-radius: 50%;
+        }
+
+        .heart-seal:before { top: -20px; left: 0; }
+        .heart-seal:after { left: -20px; top: 0; }
+
+        .envelope-wrapper.open .heart-seal {
+            opacity: 0;
+            transform: translate(-50%, -150%) rotate(45deg) scale(2);
+        }
+
+        /* --- CARD NỘI DUNG --- */
+        .card-container {
+            position: absolute;
+            width: 90%;
+            max-width: 420px;
+            background: white;
+            padding: 35px 25px;
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(251, 111, 146, 0.2);
+            text-align: center;
+            border: 4px double var(--soft-pink);
+            opacity: 0;
+            transform: scale(0.1) translateY(150px);
+            pointer-events: none;
+            transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+        }
+
+        .card-container.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        .image-box {
+            width: 100%;
+            height: 220px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--white-pink);
+            border: 1px solid var(--soft-pink);
+            box-shadow: inset 0 0 15px rgba(255, 175, 204, 0.3);
+        }
+
+        .image-box img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--deep-pink);
+            font-size: 2rem;
+            margin-bottom: 12px;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.05);
+        }
+
+        p {
+            color: var(--text-dark);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            min-height: 90px;
+            font-weight: 500;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--deep-pink), var(--primary-pink));
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(251, 111, 146, 0.4);
+        }
+
+        .btn-next:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(251, 111, 146, 0.5);
+        }
+
+        /* --- HIỆU ỨNG RƠI --- */
+        .falling-item {
+            position: fixed;
+            top: -10%;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        .instruction {
+            position: absolute;
+            bottom: 15%;
+            color: var(--deep-pink);
+            font-weight: 700;
+            font-family: 'Pinyon Script', cursive;
+            font-size: 1.8rem;
+            animation: pulse 2s infinite;
+            text-align: center;
+            width: 100%;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Trang trí thêm góc */
+        .decoration {
+            position: fixed;
+            width: 150px;
+            height: 150px;
+            pointer-events: none;
+            opacity: 0.6;
+            z-index: 0;
+        }
+        .top-left { top: -20px; left: -20px; transform: rotate(15deg); }
+        .bottom-right { bottom: -20px; right: -20px; transform: rotate(-15deg); }
+
+    </style>
+</head>
+<body>
+
+    <!-- Trang trí -->
+    <div class="decoration top-left">🌸</div>
+    <div class="decoration bottom-right">🌸</div>
+
+    <!-- Chỉ dẫn -->
+    <div class="instruction" id="guide">Nhấn vào trái tim để mở lời yêu thương...</div>
+
+    <!-- Phong thư -->
+    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+        <div class="heart-seal"></div>
+    </div>
+
+    <!-- Nội dung thiệp -->
+    <div class="card-container" id="storyCard">
+        <div id="contentWrapper">
+            <div class="image-box">
+                <!-- Thay placeholder bằng icon SVG đẹp mắt nếu không có hình -->
+                <img id="displayImg" src="c1.png" alt="Happy 8/3">
+            </div>
+            <h1 id="title">Gửi em, bông hồng duy nhất...</h1>
+            <p id="message">8/3 này, anh muốn dành tất cả những điều ngọt ngào nhất để gửi đến em - người con gái đã làm thế giới của anh thêm rạng rỡ.</p>
+        </div>
+        
+        <button class="btn-next" onclick="nextStep()">
+            <span id="btnText">Khám phá điều bí mật</span> <i data-lucide="sparkles"></i>
+        </button>
+    </div>
+
+    <script>
+        // Khởi tạo icons
+        lucide.createIcons();
+
+        let currentStep = 0;
+        const story = [
+            {
+                title: "Ngày của nàng thơ",
+                message: "Cảm ơn em đã xuất hiện, để anh biết thế nào là yêu và được yêu. Chúc em 8/3 rạng rỡ như những đóa hoa xuân.",
+                img: "c5.png",
+                btnText: "Tiếp tục nào..."
+            },
+            {
+                title: "Dịu dàng & Nồng nàn",
+                message: "Em là sự pha trộn hoàn hảo của vẻ đẹp và trí tuệ. Đừng bao giờ ngừng tin tưởng vào bản thân mình nhé, vì anh luôn ở đây.",
+                img: "c2.png",
+                btnText: "Dành riêng cho em"
+            },
+            {
+                title: "Hạnh phúc là có em",
+                message: "Mọi món quà trên đời này đều không sánh bằng nụ cười của em. Hãy luôn giữ nụ cười ấy trên môi, em nhé!",
+                img: "c3.png",
+                btnText: "Lời cuối cùng"
+            },
+            {
+                title: "Yêu em vô điều kiện",
+                message: "Happy Women's Day! Chúc công chúa của anh một ngày 8/3 ngập tràn niềm vui và thật hạnh phúc nhé ❤️",
+                img: "c4.png",
+                btnText: "Xem lại từ đầu"
+            }
+        ];
+
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope');
+            const card = document.getElementById('storyCard');
+            const guide = document.getElementById('guide');
+
+            envelope.classList.add('open');
+            guide.style.opacity = '0';
+
+            // Hiệu ứng chuyển cảnh
+            setTimeout(() => {
+                envelope.style.transform = 'translateY(300px) scale(0.2)';
+                envelope.style.opacity = '0';
+                card.classList.add('visible');
+                
+                // Hiệu ứng pháo hoa hoa hồng khi mở thiệp
+                for(let i=0; i<40; i++) setTimeout(createFallingItem, i * 40);
+            }, 800);
+        }
+
+        function nextStep() {
+            const wrapper = document.getElementById('contentWrapper');
+            wrapper.style.opacity = '0';
+            wrapper.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                if (currentStep >= story.length) currentStep = 0;
+                const data = story[currentStep];
+                
+                document.getElementById('title').innerText = data.title;
+                document.getElementById('message').innerText = data.message;
+                document.getElementById('displayImg').src = data.img;
+                document.getElementById('btnText').innerText = data.btnText;
+                
+                currentStep++;
+
+                wrapper.style.opacity = '1';
+                wrapper.style.transform = 'scale(1)';
+                lucide.createIcons();
+            }, 400);
+            
+            // Mỗi lần bấm là một lần tung hoa
+            for(let i=0; i<12; i++) createFallingItem();
+        }
+
+        function createFallingItem() {
+            const items = ['🌸', '💖', '✨', '🎀', '🌷', '💕', '🌹', '🦋'];
+            const item = document.createElement('div');
+            item.classList.add('falling-item');
+            item.innerHTML = items[Math.floor(Math.random() * items.length)];
+            
+            const startX = Math.random() * window.innerWidth;
+            const duration = Math.random() * 3 + 3; // Rơi trong 3-6s
+            
+            item.style.left = startX + 'px';
+            item.style.fontSize = (Math.random() * 25 + 15) + 'px';
+            item.style.animationDuration = duration + 's';
+            item.style.opacity = Math.random() * 0.7 + 0.3;
+            
+            document.body.appendChild(item);
+            
+            // Xóa sau khi rơi xong để tránh nặng máy
+            setTimeout(() => item.remove(), duration * 1000);
+        }
+
+        // Tạo hiệu ứng rơi nhẹ liên tục
+        setInterval(createFallingItem, 700);
+    </script>
+</body>
+</html>
